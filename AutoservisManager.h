@@ -40,9 +40,9 @@ public:
 	~AutoservisManager()
 	{
 		int size = list_aut.size();
-		for (int i = 0; i < size; i++)
-		{
-			delete list_aut[i];
+		for (int i = 0; i < size; i++) 
+		{ 
+			delete list_aut[i]; 
 		}
 	}
 };

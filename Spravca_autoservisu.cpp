@@ -1,4 +1,13 @@
 #include "Spravca_autoservisu.h"
+#include "Osobny.h"
+#include "Uzitkovy.h"
+#include <QDebug>
+#include <QFile>
+#include <QTextStream>
+#include <QStringList>
+#include <QFileDialog>
+#include <qmessagebox.h>
+
 
 Spravca_autoservisu::Spravca_autoservisu(QWidget *parent)
     : QMainWindow(parent)
@@ -11,28 +20,72 @@ Spravca_autoservisu::~Spravca_autoservisu()
 
 void Spravca_autoservisu::FillTable(QVector<Auto*> auta)
 {
+    ui.tableWidget->setRowCount(0);
+    ui.tableWidget->setRowCount(auta.size());
+
+    int size_rows = auta.size();
+    for (int i = 0; i < size_rows; i++)
+    {
+        QString typ = auta[i]->typ_auto();
+        QString marka = QString::fromStdString(auta[i]->Get_znacka());
+        QString model = QString::fromStdString(auta[i]->Get_model());
+        QString rok = QString::number(auta[i]->Get_rok());
+        QString km_firma = auta[i]->km_or_firma();      // virtualna funkcia
+        QString servis = auta[i]->Get_servis() ? "Ano" : "Nie";
+
+        ui.tableWidget->setItem(i, 0, new QTableWidgetItem(typ));
+        ui.tableWidget->setItem(i, 1, new QTableWidgetItem(marka));
+        ui.tableWidget->setItem(i, 2, new QTableWidgetItem(model));
+        ui.tableWidget->setItem(i, 3, new QTableWidgetItem(rok));
+        ui.tableWidget->setItem(i, 4, new QTableWidgetItem(km_firma));
+        ui.tableWidget->setItem(i, 5, new QTableWidgetItem(servis));
+    }
 }
 
 void Spravca_autoservisu::on_actionLoad_triggered()
 {
+    QString cesta = QFileDialog::getOpenFileName(this, "Otvori? s?bor", "", "CSV (*.csv)");
 
+    if (cesta.isEmpty())
+    {
+        return;
+    }
+
+    if (!manager.LoadFILE(cesta))
+    {
+        QMessageBox::warning(this, "Chyba", "S?bor sa nepodarilo otvori?.");
+        return;
+    }
+
+    ui.SelectAutoComboBox->setCurrentIndex(0);
+    FillTable(manager.Vsetky());
 }
 
 void Spravca_autoservisu::on_actionSave_triggered()
 {
 
 }
-
+/*
 void  Spravca_autoservisu::on_SelectAutoComboBox_selected(int index)
 {
     index = ui.SelectAutoComboBox->currentIndex();
 
-    if (index == 0)
+    switch(index)
     {
-        
+    case 0:
+        FillTable(manager.Vsetky());
+        break;
 
+    case 1:
+        FillTable(manager.PodlaStavu(true));
+        break;
+
+    case 2:
+        FillTable(manager.PodlaStavu(false));
+        break;
     }
-}
+    
+}*/
 
 void  Spravca_autoservisu::on_ApplyFilter_clicked()
 {
@@ -60,5 +113,5 @@ void  Spravca_autoservisu::on_DeclineFilter_clicked()
 
 void  Spravca_autoservisu::on_ChangeStatus_clicked()
 {
-    
+    ui.SelectAutoComboBox->currentIndex();
 }

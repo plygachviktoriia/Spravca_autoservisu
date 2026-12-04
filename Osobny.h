@@ -2,6 +2,8 @@
 #include <iostream>
 #include <string>
 #include "Auto.h"
+#include <QString>
+
 using namespace std;
 
 class Osobny : public Auto 
@@ -22,6 +24,19 @@ public:
 	string CSV()
 	{
 		return "Car," + znacka_auta + "," + model_auta + "," + to_string(rok_vyroby) + "," + to_string(km) + "," + to_string(bol_v_servise);
+	}
+
+	// VIRTUAL
+	QString km_or_firma()
+	{
+		QString kilom = QString::number(km);
+		return kilom;
+	}
+
+	QString typ_auto()
+	{
+		QString typo = QString::fromStdString("Osobny");
+		return typo;
 	}
 
 	~Osobny () {}

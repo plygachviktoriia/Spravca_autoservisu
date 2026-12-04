@@ -29,7 +29,8 @@ public slots:
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
 
-    void on_SelectAutoComboBox_selected(int index);
+    // BUTTON CLICKED 
+    //void on_SelectAutoComboBox_selected(int index);
     void on_ApplyFilter_clicked();
     void on_DeclineFilter_clicked();
     void on_ChangeStatus_clicked();

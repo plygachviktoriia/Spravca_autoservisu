@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <QString>
 
 using namespace std;
 
@@ -28,8 +29,10 @@ public:
 	int Get_rok() { return rok_vyroby; }
 	bool Get_servis() { return bol_v_servise; }
 
+	// VIRTUAL
 	virtual string CSV() = 0;
-
+	virtual QString km_or_firma() { return ""; }
+	virtual QString typ_auto() { return ""; }
 	virtual ~Auto() {}
 };
 
