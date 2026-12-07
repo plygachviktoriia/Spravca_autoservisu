@@ -32,6 +32,8 @@ public:
 		list_osobny.clear();
 	}
 
+	void DeleteAuto(Auto* auta);
+
 	QVector<Auto*> Vsetky()  { return list_aut; }
 	QVector<Uzitkovy*> Vsetky_Uzitkovy() { return list_uzitkovy; }
 	QVector<Osobny*> Vsetky_Osobny() { return list_osobny; }

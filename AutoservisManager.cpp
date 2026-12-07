@@ -8,6 +8,50 @@
 
 using namespace std;
 
+void AutoservisManager::DeleteAuto(Auto* auta)
+{
+    QVector<Auto*> new_list;
+    int size = list_aut.size();
+
+    for (int i = 0; i < size; i++)
+    {
+        if (list_aut[i] != auta)
+        {
+            new_list.append(list_aut[i]);
+        }
+    }
+
+    list_aut = new_list;
+
+    QVector<Osobny*> new_osobny;
+    int size_o = list_osobny.size();
+
+    for (int i = 0; i < size_o; i++)
+    {
+        if (list_osobny[i] != auta)
+        {
+            new_osobny.append(list_osobny[i]);
+        }
+    }
+
+    list_osobny = new_osobny;
+
+    QVector<Uzitkovy*> new_uzitkovy;
+    int size_u = list_uzitkovy.size();
+
+    for (int i = 0; i < size_u; i++)
+    {
+        if (list_uzitkovy[i] != auta)
+        {
+            new_uzitkovy.append(list_uzitkovy[i]);
+        }
+    }
+
+    list_uzitkovy = new_uzitkovy;
+
+    delete auta;
+}
+
 bool AutoservisManager::LoadFILE(const QString& cesta)
 {
     QFile file(cesta);

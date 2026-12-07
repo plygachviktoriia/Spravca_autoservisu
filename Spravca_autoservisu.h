@@ -34,5 +34,6 @@ public slots:
     void on_ApplyFilter_clicked();
     void on_DeclineFilter_clicked();
     void on_ChangeStatus_clicked();
+    void on_DeleteRow_clicked();
 };
 
