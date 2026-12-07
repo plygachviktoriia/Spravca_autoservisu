@@ -44,7 +44,7 @@ void Spravca_autoservisu::FillTable(QVector<Auto*> auta)
 
 void Spravca_autoservisu::on_actionLoad_triggered()
 {
-    QString cesta = QFileDialog::getOpenFileName(this, "Otvori? s?bor", "", "CSV (*.csv)");
+    QString cesta = QFileDialog::getOpenFileName(this, "Otvorit subor", "", "CSV (*.csv)");
 
     if (cesta.isEmpty())
     {
@@ -53,7 +53,7 @@ void Spravca_autoservisu::on_actionLoad_triggered()
 
     if (!manager.LoadFILE(cesta))
     {
-        QMessageBox::warning(this, "Chyba", "S?bor sa nepodarilo otvori?.");
+        QMessageBox::warning(this, "Error", "Subor sa nepodarilo otvorit.");
         return;
     }
 
@@ -65,27 +65,6 @@ void Spravca_autoservisu::on_actionSave_triggered()
 {
 
 }
-/*
-void  Spravca_autoservisu::on_SelectAutoComboBox_selected(int index)
-{
-    index = ui.SelectAutoComboBox->currentIndex();
-
-    switch(index)
-    {
-    case 0:
-        FillTable(manager.Vsetky());
-        break;
-
-    case 1:
-        FillTable(manager.PodlaStavu(true));
-        break;
-
-    case 2:
-        FillTable(manager.PodlaStavu(false));
-        break;
-    }
-    
-}*/
 
 void  Spravca_autoservisu::on_ApplyFilter_clicked()
 {
@@ -113,5 +92,22 @@ void  Spravca_autoservisu::on_DeclineFilter_clicked()
 
 void  Spravca_autoservisu::on_ChangeStatus_clicked()
 {
-    ui.SelectAutoComboBox->currentIndex();
+    int current_row = ui.tableWidget->currentRow();
+    if (current_row < 0)
+    {
+        QMessageBox::warning(this, "Error", "Nie je vybrany riadok.");
+        return;
+    }
+
+    Auto* selected = manager.Vsetky()[current_row];
+
+    if (selected->Get_servis() == true)
+    {
+        selected->Set_servis(false);
+    }
+    else {
+        selected->Set_servis(true);
+    }
+
+    on_ApplyFilter_clicked();
 }
