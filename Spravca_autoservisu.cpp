@@ -96,6 +96,32 @@ void  Spravca_autoservisu::on_ApplyFilter_clicked()
     case 2:
         FillTable(manager.PodlaStavu(false));
         break;
+
+    case 3:
+        {
+            QVector<Auto*> auta_u;
+            int size_u = manager.Vsetky_Uzitkovy().size();
+
+            for (int i = 0; i < size_u; i++)
+            {
+                auta_u.append(manager.Vsetky_Uzitkovy()[i]);
+            }
+            FillTable(auta_u);
+            break;
+        }
+
+    case 4:
+        {
+            QVector<Auto*> auta_o;
+            int size_o = manager.Vsetky_Osobny().size();
+
+            for (int i = 0; i < size_o; i++)
+            {
+                auta_o.append(manager.Vsetky_Osobny()[i]);
+            }
+            FillTable(auta_o);
+            break;
+        }
     }
 }
 
