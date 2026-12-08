@@ -66,7 +66,18 @@ void Spravca_autoservisu::on_actionLoad_triggered()
 
 void Spravca_autoservisu::on_actionSave_triggered()
 {
+    QString cesta = QFileDialog::getSaveFileName(this, "Ulozit subor", "", "CSV (*.csv)");
 
+    if (cesta.isEmpty())
+    {
+        return;
+    }
+
+    if (!manager.SaveFILE(cesta))
+    {
+        QMessageBox::warning(this, "Error", "Subor sa nepodarilo ulozit.");
+        return;
+    }
 }
 
 
